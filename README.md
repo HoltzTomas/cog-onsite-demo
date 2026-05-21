@@ -26,6 +26,7 @@ It includes:
 - Audit logging dependency
 - PII redaction helpers
 - A small happy-path test suite
+- Simulated customer guidance in `AUTH_SERVICE_TEST_PLAYBOOK.md`, `OCC_CONTROL_MATRIX.md`, and `TESTING_STANDARDS.md`
 - Intentional coverage gaps around:
   - Invalid input
   - MFA challenge
@@ -34,6 +35,16 @@ It includes:
   - Audit-event redaction edge cases
 
 This creates a natural Devin task: add meaningful tests and compliance evidence without changing production behavior.
+
+## Recommended Devin workflow
+
+Use the playbook-based flow:
+
+1. Start with `ASK_DEVIN_DISCOVERY_PROMPT.md` so an engineer can use Ask Devin to understand the service, existing tests, controls, and coverage gaps.
+2. Review or refine `AUTH_SERVICE_TEST_PLAYBOOK.md` to encode BofA-specific testing standards.
+3. Use `DEVIN_PROMPT.md` to have Devin execute the playbook and open a small PR.
+4. Review CI, Devin Review feedback, and human reviewer feedback.
+5. Refine the playbook before scaling to more services.
 
 ## Setup
 
@@ -48,11 +59,13 @@ npm run lint
 ## Executive demo flow
 
 1. Show the monorepo structure.
-2. Show the sparse tests in `services/auth-service/tests`.
-3. Run coverage and show weak branch/function coverage.
-4. Ask Devin to increase coverage on compliance-critical paths.
-5. Watch Devin inspect the code, add tests, run validation, and prepare a PR.
-6. Position the PR as audit-friendly evidence: test scenarios, coverage delta, CI output, and human review.
+2. Show `ASK_DEVIN_DISCOVERY_PROMPT.md` as the discovery step an engineer runs before asking Devin to code.
+3. Show `AUTH_SERVICE_TEST_PLAYBOOK.md` as the reusable BofA-specific testing procedure.
+4. Show the sparse tests in `services/auth-service/tests`.
+5. Run coverage and show weak branch/function coverage.
+6. Ask Devin to execute the playbook and increase coverage on compliance-critical paths.
+7. Watch Devin inspect the code, add tests, run validation, and prepare a PR.
+8. Position the PR as audit-friendly evidence: test scenarios, coverage delta, CI output, Devin Review/static review, and human review.
 
 ## Why this use case
 
