@@ -9,4 +9,12 @@ describe("PII redaction helpers", () => {
   it("redacts the last two octets of valid IPv4 addresses", () => {
     expect(redactIpAddress("172.16.10.25")).toBe("172.16.x.x");
   });
+
+  it("fully masks short customer identifiers", () => {
+    expect(maskCustomerId("1234")).toBe("****");
+  });
+
+  it("redacts malformed IP addresses", () => {
+    expect(redactIpAddress("not-an-ip")).toBe("REDACTED");
+  });
 });
