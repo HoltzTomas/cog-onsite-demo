@@ -26,6 +26,7 @@ It includes:
 - Audit logging dependency
 - PII redaction helpers
 - A small happy-path test suite
+- Simulated customer guidance in `OCC_CONTROL_MATRIX.md` and `TESTING_STANDARDS.md`
 - Intentional coverage gaps around:
   - Invalid input
   - MFA challenge
@@ -48,11 +49,12 @@ npm run lint
 ## Executive demo flow
 
 1. Show the monorepo structure.
-2. Show the sparse tests in `services/auth-service/tests`.
-3. Run coverage and show weak branch/function coverage.
-4. Ask Devin to increase coverage on compliance-critical paths.
-5. Watch Devin inspect the code, add tests, run validation, and prepare a PR.
-6. Position the PR as audit-friendly evidence: test scenarios, coverage delta, CI output, and human review.
+2. Show `OCC_CONTROL_MATRIX.md` and `TESTING_STANDARDS.md` as the bank-provided sources of truth.
+3. Show the sparse tests in `services/auth-service/tests`.
+4. Run coverage and show weak branch/function coverage.
+5. Ask Devin to increase coverage on compliance-critical paths using the control matrix, testing standards, existing tests, production code, and coverage report.
+6. Watch Devin inspect the code, add tests, run validation, and prepare a PR.
+7. Position the PR as audit-friendly evidence: test scenarios, coverage delta, CI output, Devin Review/static review, and human review.
 
 ## Why this use case
 

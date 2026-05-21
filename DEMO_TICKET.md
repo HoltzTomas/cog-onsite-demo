@@ -10,6 +10,14 @@ Current tests mostly cover the happy path. The service needs stronger coverage f
 
 Increase test coverage for `services/auth-service` compliance-critical paths.
 
+Use these sources of truth:
+
+- `OCC_CONTROL_MATRIX.md`
+- `TESTING_STANDARDS.md`
+- Existing tests in `services/auth-service/tests`
+- Production code in `services/auth-service/src`
+- Coverage output from `npm run test:coverage`
+
 Focus on:
 
 - Invalid `customerId`, `deviceId`, `ipAddress`, and `mfaToken` inputs
@@ -23,6 +31,8 @@ Focus on:
 ## Constraints
 
 - Do not change production behavior unless required for testability.
+- Do not invent compliance requirements that are not in the control matrix.
+- If production behavior appears inconsistent with the control matrix, call it out in the PR notes.
 - Use the existing Vitest framework and mocking style.
 - Keep changes small and reviewable.
 - Do not introduce external services.

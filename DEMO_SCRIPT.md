@@ -11,8 +11,21 @@ Show:
 - `README.md`
 - `services/`
 - `DEMO_TICKET.md`
+- `OCC_CONTROL_MATRIX.md`
+- `TESTING_STANDARDS.md`
 
-## Minute 1–3 — Show the gap
+## Minute 1–3 — Show the bank-provided testing oracle
+
+Show:
+
+- `OCC_CONTROL_MATRIX.md`
+- `TESTING_STANDARDS.md`
+
+Say:
+
+> “Devin is not guessing what matters. BofA provides the controls, expected behavior, testing standards, and examples. Devin uses those sources of truth plus the code and coverage report.”
+
+## Minute 3–5 — Show the gap
 
 Run:
 
@@ -22,21 +35,21 @@ npm run test:coverage
 
 Say:
 
-> “The happy path is tested, but branch coverage is weak around invalid inputs, provider failures, challenge/deny flows, and audit logging. That maps directly to the OCC concern: not just line coverage, but evidence on critical paths.”
+> “The happy path is tested, but branch coverage is weak around invalid inputs, provider failures, challenge/deny flows, and audit logging. The important part is that those gaps map back to named controls.”
 
-## Minute 3–4 — Prompt Devin
+## Minute 5–6 — Prompt Devin
 
 Use `DEVIN_PROMPT.md`.
 
 Say:
 
-> “Notice the constraints: existing framework, no production behavior changes unless required, small PR, and validation commands. This is controlled autonomy.”
+> “Notice the constraints: use the control matrix, use existing tests, use coverage, do not invent requirements, do not change production behavior silently, and produce a reviewable PR. This is controlled autonomy.”
 
-## Minute 4–8 — Investigation and edits
+## Minute 6–9 — Investigation and edits
 
 Narrate while Devin works:
 
-> “This is not autocomplete. Devin is reading the repo like a new engineer: package scripts, tests, mocks, source code, then it makes a plan and edits.”
+> “This is not autocomplete. Devin is reading the repo like a new engineer: controls, testing standards, package scripts, tests, mocks, source code, and coverage output. Then it makes a plan and edits.”
 
 Expected changes:
 
@@ -44,7 +57,7 @@ Expected changes:
 - More cases in `pii.test.ts`
 - Possibly `validation.test.ts`
 
-## Minute 8–11 — Validation
+## Minute 9–11 — Validation
 
 Run or show Devin running:
 
@@ -66,6 +79,10 @@ Show PR summary.
 Say:
 
 > “This is the unit of enterprise value: not AI code in production, but a small, auditable PR that increases confidence in a regulated path.”
+
+Mention:
+
+> “Devin Review can be part of this loop as another reviewer, but it does not replace BofA engineering, security, or architecture approval.”
 
 ## Minute 13–15 — Scale and expansion
 
